@@ -1,0 +1,25 @@
+name: astrbot_plugin_schedule
+display_name: 课表助手
+short_desc: 课表自动推送与查询
+desc: 课表管理插件：支持多学校多班级（每校独立校历与作息表）、每日定时推送课表到群聊/私聊、上课前提醒、图片识别导入课表、每日课表底部广告位（广告库/轮播/曝光统计）。内置管理页面。
+version: "1.3.3"
+author: fghj5
+repo: https://github.com/fghj5/astrbot_plugin_schedule
+social_link: https://github.com/fghj5
+category: productivity
+tags:
+  - 课表
+  - 校园
+  - 定时推送
+  - 效率
+support_platforms:
+  - aiocqhttp
+  - qq_official
+  - telegram
+  - wecom
+  - lark
+  - dingtalk
+  - discord
+  - slack
+  - kook
+astrbot_version: ">=4.14.0"

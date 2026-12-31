@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.pyo
+.DS_Store
+Thumbs.db
+*.log
+.venv/
+venv/
+.idea/
+.vscode/
+
+# Release archives and runtime data should not live in source repo
+*.zip
+data/
+output/
