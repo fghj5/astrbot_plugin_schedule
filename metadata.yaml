@@ -1,0 +1,19 @@
+name: astrbot_plugin_schedule
+display_name: 课表助手
+short_desc: 课表自动推送与查询
+desc: 一个课表管理插件，支持每日定时推送明日课表到群聊/私聊，并支持通过指令查询任意星期的课程安排。
+version: v1.0.0
+author: 课表插件
+repo: https://github.com/example/astrbot_plugin_schedule
+category: productivity
+support_platforms:
+  - aiocqhttp
+  - qq_official
+  - telegram
+  - wecom
+  - lark
+  - dingtalk
+  - discord
+  - slack
+  - kook
+astrbot_version: ">=4.14.0"

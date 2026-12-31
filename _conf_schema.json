@@ -1,0 +1,56 @@
+{
+  "enable_push": {
+    "description": "全局启用课表推送",
+    "type": "bool",
+    "default": true,
+    "hint": "总开关。关闭后所有班级都不会推送。每个班级可在管理页面中单独开关推送。"
+  },
+  "push_hour": {
+    "description": "默认推送时间（小时）",
+    "type": "int",
+    "default": 21,
+    "slider": { "min": 0, "max": 23, "step": 1 },
+    "hint": "班级未单独设置推送时间时，使用此默认值。"
+  },
+  "push_minute": {
+    "description": "默认推送时间（分钟）",
+    "type": "int",
+    "default": 0,
+    "slider": { "min": 0, "max": 59, "step": 1 }
+  },
+  "advance_days": {
+    "description": "默认推送提前天数（0=当天，1=明天，2=后天）",
+    "type": "int",
+    "default": 1,
+    "slider": { "min": 0, "max": 2, "step": 1 }
+  },
+  "class_reminder_minutes": {
+    "description": "上课前提醒（提前分钟数）",
+    "type": "int",
+    "default": 40,
+    "slider": { "min": 5, "max": 120, "step": 5 },
+    "hint": "每节课开课前提前多少分钟提醒。班级未单独设置时使用此默认值。"
+  },
+  "enable_class_reminder": {
+    "description": "启用上课前提醒",
+    "type": "bool",
+    "default": true,
+    "hint": "总开关。开启后为每个绑定群聊的班级，按每节课开课时间注册提醒任务。"
+  },
+  "timezone": {
+    "description": "时区",
+    "type": "string",
+    "default": "Asia/Shanghai"
+  },
+  "semester_start": {
+    "description": "本学期开学日期",
+    "type": "string",
+    "default": "",
+    "hint": "用于计算教学周（配合按周次上课的课程）。格式 YYYY-MM-DD。留空则所有课程每周都上。可通过 /识别校历 自动识别填入。"
+  },
+  "vision_hint": {
+    "description": "图片识别说明（仅供展示，无需修改）",
+    "type": "string",
+    "default": "图片识别（/识别课表 /识别作息 /识别校历）复用你在「模型提供商」中配置的对话模型，请确保该模型支持视觉/图片输入（如 gpt-4o、qwen-vl、glm-4v、gemini 等）。"
+  }
+}

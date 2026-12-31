@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>课表管理</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- 顶部栏 -->
+    <header class="topbar">
+      <h1>📚 课表管理</h1>
+      <div class="topbar-actions">
+        <button id="btn-add-class" class="btn btn-primary">＋ 新建班级</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <!-- 左侧：班级列表 -->
+      <aside class="sidebar">
+        <div class="sidebar-title">班级列表</div>
+        <ul id="class-list" class="class-list"></ul>
+        <div id="empty-class" class="empty-class">暂无班级，点击右上角「新建班级」</div>
+      </aside>
+
+      <!-- 右侧：内容区 -->
+      <main class="content">
+        <div id="no-selection" class="no-selection">
+          <p>👈 请先选择左侧班级，或新建一个班级</p>
+        </div>
+
+        <div id="class-detail" class="class-detail" hidden>
+          <!-- 班级信息与推送设置 -->
+          <section class="panel">
+            <div class="panel-header">
+              <h2 id="class-title">班级</h2>
+              <div class="panel-actions">
+                <button id="btn-delete-class" class="btn btn-danger">删除班级</button>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <label>学校
+                <input id="field-school" type="text" placeholder="如：清华大学" />
+              </label>
+              <label>班级
+                <input id="field-classname" type="text" placeholder="如：计算机1班" />
+              </label>
+              <label class="checkbox-label">
+                <input id="field-enable-push" type="checkbox" checked />
+                启用每日推送
+              </label>
+              <label>绑定群聊 UMO（一个班级绑定一个群聊）
+                <input id="field-group-umo" type="text" placeholder="aiocqhttp:GroupMessage:123456" />
+              </label>
+              <label>群号（展示用，可选）
+                <input id="field-group-id" type="text" placeholder="123456" />
+              </label>
+              <label>推送小时
+                <input id="field-push-hour" type="number" min="0" max="23" placeholder="默认21" />
+              </label>
+              <label>推送分钟
+                <input id="field-push-minute" type="number" min="0" max="59" placeholder="默认0" />
+              </label>
+              <label>推送提前天数
+                <select id="field-advance-days">
+                  <option value="">跟随全局</option>
+                  <option value="0">当天</option>
+                  <option value="1">明天</option>
+                  <option value="2">后天</option>
+                </select>
+              </label>
+              <label>上课前提醒提前（分钟）
+                <input id="field-reminder-minutes" type="number" min="5" max="120" step="5" placeholder="跟随全局(默认40)" />
+              </label>
+            </div>
+            <div class="form-actions">
+              <button id="btn-save-class" class="btn btn-primary">保存班级设置</button>
+            </div>
+            <p class="hint">💡 也可以直接在目标群聊里发送 <code>/绑定群 班级名</code> 一键绑定，无需手动填写 UMO。</p>
+          </section>
+
+          <!-- 课表编辑 -->
+          <section class="panel">
+            <div class="panel-header">
+              <h2>课表编辑</h2>
+              <div class="panel-actions">
+                <select id="weekday-select">
+                  <option value="0">周一</option>
+                  <option value="1">周二</option>
+                  <option value="2">周三</option>
+                  <option value="3">周四</option>
+                  <option value="4">周五</option>
+                  <option value="5">周六</option>
+                  <option value="6">周日</option>
+                </select>
+                <button id="btn-import" class="btn">批量导入</button>
+              </div>
+            </div>
+
+            <div id="lesson-list" class="lesson-list"></div>
+            <div id="empty-lesson" class="empty-lesson">当天暂无课程</div>
+
+            <div class="add-lesson">
+              <h3>添加课程</h3>
+              <div class="form-grid">
+                <label>课程名 <input id="new-name" type="text" placeholder="高等数学" /></label>
+                <label>起始节次 <input id="new-start" type="number" min="1" max="30" value="1" /></label>
+                <label>结束节次 <input id="new-end" type="number" min="1" max="30" value="1" /></label>
+                <label>地点 <input id="new-location" type="text" placeholder="一教301" /></label>
+                <label>教师 <input id="new-teacher" type="text" placeholder="张三" /></label>
+                <label>周次（逗号分隔，空=全学期）<input id="new-weeks" type="text" placeholder="1,2,3,4" /></label>
+              </div>
+              <button id="btn-add-lesson" class="btn btn-primary">添加课程</button>
+            </div>
+          </section>
+
+          <!-- 图片识别导入 -->
+          <section class="panel">
+            <div class="panel-header"><h2>📷 图片识别导入</h2></div>
+            <p class="hint">上传课表图、作息表图或校历图，插件会自动识别并预览，确认后导入。识别需要 AstrBot 已配置支持视觉的模型。</p>
+
+            <div class="recognize-tabs">
+              <button class="recognize-tab active" data-kind="schedule">课表图</button>
+              <button class="recognize-tab" data-kind="section_times">作息表图</button>
+              <button class="recognize-tab" data-kind="calendar">校历图</button>
+            </div>
+
+            <div id="recognize-drop" class="recognize-drop">
+              <input id="recognize-file" type="file" accept="image/*" hidden />
+              <div class="recognize-drop-hint">
+                <div class="recognize-icon">🖼️</div>
+                <div>点击选择图片，或将图片拖拽到这里</div>
+                <div id="recognize-filename" class="recognize-filename"></div>
+              </div>
+            </div>
+
+            <div class="form-actions" style="margin-top: 12px;">
+              <button id="btn-recognize" class="btn btn-primary">开始识别</button>
+            </div>
+
+            <div id="recognize-result" class="recognize-result" hidden></div>
+          </section>
+
+          <!-- 节次时间 -->
+          <section class="panel">
+            <div class="panel-header"><h2>节次时间设置</h2></div>
+            <div id="section-times" class="section-times"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- 批量导入对话框 -->
+  <div id="import-modal" class="modal" hidden>
+    <div class="modal-box">
+      <h3>批量导入课表</h3>
+      <p class="hint">每行一节课，字段用 | 或空格分隔：<code>课程名 | 节次 | 地点 | 教师</code></p>
+      <textarea id="import-text" rows="10" placeholder="高等数学 | 1-2 | 一教301 | 张三&#10;大学英语 | 3-4 | 二教202 | 李四"></textarea>
+      <div class="modal-actions">
+        <button id="btn-import-cancel" class="btn">取消</button>
+        <button id="btn-import-confirm" class="btn btn-primary">导入</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 提示 -->
+  <div id="toast" class="toast" hidden></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
